@@ -1,320 +1,167 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SSC & RRB Live Study Library + Prep Portal</title>
+<title>SSC & RRB Live Study Library</title>
 <script src="https://jsdelivr.net"></script>
 <style>
-  :root {
-    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
-    --border: #e2e8f0; --primary: #1d4ed8; --primary-soft: #eff6ff;
-    --success: #15803d; --success-soft: #f0fdf4; --danger: #b91c1c; --danger-soft: #fef2f2;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  button, input, select { font-family: inherit; }
-  header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
-  .header-wrap { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .badge-logo { background: var(--primary); color: #fff; font-weight: 800; font-size: 13px; padding: 7px 11px; border-radius: 8px; }
-  .user-pill { cursor: pointer; padding: 4px 8px; border-radius: 6px; text-align: left; border: 1px dashed transparent; background: transparent; }
-  .user-pill:hover { background: var(--primary-soft); border-color: var(--primary); }
-  nav { display: flex; flex-wrap: wrap; gap: 4px; }
-  .nav-btn { border: none; background: transparent; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
-  .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
-  main { max-width: 1120px; margin: 20px auto; padding: 0 16px 60px; }
-  .section { display: none; }
-  .section.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
-  .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
-  .btn-sm { padding: 5px 10px; font-size: 12px; }
-  .seats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; margin-top: 14px; }
-  .seat-card { border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px; text-align: left; cursor: pointer; background: var(--success-soft); }
-  .seat-card.mine { background: var(--primary-soft); border: 2px solid var(--primary); }
-  .seat-card.taken { background: #f1f5f9; border-color: var(--border); opacity: 0.72; cursor: not-allowed; }
-  .tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-  .tag-open { background: #dcfce7; color: var(--success); }
-  .tag-mine { background: var(--primary); color: #fff; }
-  .tag-taken { background: #fee2e2; color: var(--danger); }
-  .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-  .note-box { background: #fef9c3; border: 1px solid #fde047; padding: 12px; border-radius: 10px; font-size: 13px; }
-  .opt-btn { display: flex; gap: 10px; width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff; cursor: pointer; font-size: 14px; }
-  .opt-btn.correct { background: var(--success-soft); border-color: var(--success); font-weight: 600; }
-  .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
-  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
-  .modal-bg.open { display: flex; }
-  .modal-box { background: #fff; border-radius: 12px; max-width: 520px; width: 100%; padding: 20px; }
-  .input-field { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; margin-top: 4px; }
-  .muted { color: var(--muted); font-size: 13px; }
+  body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+  header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .btn-blue { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .btn-green { background: #15803d; color: #fff; border-color: #15803d; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-top: 12px; }
+  .seat { padding: 12px; border-radius: 10px; border: 1px solid #86efac; background: #f0fdf4; text-align: left; cursor: pointer; }
+  .seat.mine { background: #eff6ff; border: 2px solid #1d4ed8; }
+  .seat.taken { background: #f1f5f9; border-color: #cbd5e1; opacity: 0.7; cursor: not-allowed; }
+  input, select { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="header-wrap">
-    <div class="brand">
-      <div class="badge-logo">SSC · RRB</div>
-      <button class="user-pill" onclick="openModal('profileModal')">
-        <div style="font-weight:700; font-size:14px;" id="headerName">Aspirant (2026) ✏️</div>
-        <div style="font-size:11px; color:var(--muted);">Click to edit name & target</div>
-      </button>
-    </div>
-    <nav>
-      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home</button>
-      <button class="nav-btn" data-tab="library" onclick="switchTab('library')">Study Library (Live)</button>
-      <button class="nav-btn" data-tab="practice" onclick="switchTab('practice')">Practice PYQs</button>
-      <button class="nav-btn" data-tab="test" onclick="switchTab('test')">Mock Test</button>
-      <button class="nav-btn" data-tab="revision" onclick="switchTab('revision')">Revision (LDR)</button>
-    </nav>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-sm" onclick="openModal('supabaseModal')">⚙️ Supabase Setup</button>
-      <button class="btn btn-primary btn-sm" id="authBtn" onclick="handleAuthClick()">Sign in with Google</button>
-    </div>
+  <div><strong style="color:#1d4ed8; font-size:17px;">SSC & RRB Live Study Library</strong></div>
+  <div style="display:flex; gap:8px;">
+    <button class="btn" id="toggleSetupBtn">⚙️ Supabase Setup</button>
+    <button class="btn btn-blue" id="authBtn">Sign in with Google</button>
   </div>
 </header>
 
 <main>
-  <section id="sec-home" class="section active">
-    <div class="card row-between">
-      <div>
-        <h1 style="font-size:22px; font-weight:800;" id="welcomeTitle">Welcome back, Aspirant</h1>
-        <p class="muted">SSC CGL / CHSL / CPO & RRB NTPC / ALP Live Study Hall + PYQ Bank</p>
-        <div style="display:flex; gap:8px; margin-top:14px;">
-          <button class="btn btn-primary" onclick="switchTab('library')">Enter Study Library</button>
-          <button class="btn" onclick="switchTab('practice')">Start PYQ Practice</button>
-        </div>
-      </div>
-      <div style="background:var(--primary-soft); border:1px solid #bfdbfe; padding:16px 24px; border-radius:12px; text-align:center;">
-        <div style="font-size:32px; font-weight:800; color:var(--primary);">65</div>
-        <div style="font-size:12px; font-weight:700;">days to exam</div>
-      </div>
+  <!-- நேரடி Supabase Setup பாக்ஸ் -->
+  <div class="card" id="setupCard" style="border: 2px solid #1d4ed8; background: #eff6ff;">
+    <h3 style="margin-top:0; color:#1d4ed8;">⚙️ Connect Supabase (One-Time Setup)</h3>
+    <label><strong>Project URL</strong> (Supabase → Settings → API)</label>
+    <input type="text" id="uIn" placeholder="https://supabase.co">
+    <label><strong>Anon Public Key</strong> (Supabase → Settings → API)</label>
+    <input type="text" id="kIn" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+    <button class="btn btn-blue" id="saveSbBtn">Connect & Save</button>
+  </div>
+
+  <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+    <div style="display:flex; gap:8px;">
+      <select id="examSel" style="width:auto; margin:0;"><option value="SSC">SSC</option><option value="RRB">RRB</option></select>
+      <select id="subSel" style="width:auto; margin:0;"><option>Quant</option><option>Reasoning</option><option>English</option><option>General Awareness</option></select>
     </div>
+    <button class="btn btn-green" id="leaveBtn" style="display:none;">Finish & Save (<span id="timer">00:00:00</span>)</button>
+  </div>
 
-    <div class="card">
-      <div class="row-between">
-        <h2 style="font-size:17px; font-weight:700;">Wall of notes</h2>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="noteInput" placeholder="Write a sticky note..." class="input-field" style="width:200px; margin-top:0;">
-          <button class="btn btn-primary btn-sm" onclick="addNote()">+ Pin note</button>
-        </div>
-      </div>
-      <div class="notes-grid" id="notesContainer"></div>
-    </div>
+  <div class="card">
+    <h3 style="margin:0;">Study Hall Desks (Click green desk to sit)</h3>
+    <div class="grid" id="seatsGrid"></div>
+  </div>
 
-    <div class="card">
-      <h2 style="font-size:17px; font-weight:700;">Study Leaderboard (IST)</h2>
-      <table>
-        <thead><tr><th>Rank</th><th>Aspirant</th><th>Exam</th><th>Today (IST)</th><th>Total</th></tr></thead>
-        <tbody id="leaderboardBody"></tbody>
-      </table>
-    </div>
-  </section>
+  <div class="card">
+    <h3 style="margin:0 0 10px;">Daily Study Leaderboard (IST)</h3>
+    <table><thead><tr><th>#</th><th>Aspirant</th><th>Today (IST)</th><th>Total</th></tr></thead><tbody id="lbBody"></tbody></table>
+  </div>
+</main>
 
-  <section id="sec-library" class="section">
-    <div class="card">
-      <div class="row-between">
-        <div>
-          <h2 style="font-size:18px; font-weight:800;">Live Study Library — Hall 1</h2>
-          <p class="muted">Click a green desk to lock your seat and track focus time.</p>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <select id="libExam" class="input-field" style="width:auto; margin-top:0;"><option value="SSC">SSC</option><option value="RRB">RRB</option></select>
-          <select id="libSubject" class="input-field" style="width:auto; margin-top:0;"><option>Quantitative Aptitude</option><option>Reasoning</option><option>English</option><option>General Awareness</option></select>
-          <button class="btn btn-success" id="finishSeatBtn" style="display:none;" onclick="leaveSeat(true)">Finish & Save (<span id="seatTimerText">00:00:00</span>)</button>
-        </div>
-      </div>
-      <div class="seats-grid" id="seatsGrid"></div>
-    </div>
-  </section>
+<script>
+const ROOM = 'ssc-rrb-hall-1';
+let sb = null, user = null, mySeat = null, sec = 0, tId = null;
+let seats = Array.from({length: 20}, (_, i) => ({seat_number: i+1, status: 'available', user_id: null, name: null, subject_tag: null}));
 
-  <section id="sec-practice" class="section">
-    <div class="card">
-      <div class="row-between"><span style="font-size:12px; font-weight:700; color:var(--primary);" id="qBadge"></span><span class="muted">Keys: A–D · N next · S solution · F LDR</span></div>
-      <p style="font-size:16px; font-weight:700; margin:14px 0;" id="qPrompt"></p>
-      <div id="qOptions"></div>
-      <div id="qSolution" style="display:none; padding:12px; background:#f8fafc; border-left:4px solid var(--primary); font-size:13px;"></div>
-      <div class="row-between" style="margin-top:16px;">
-        <button class="btn btn-sm" id="ldrBtn" onclick="toggleLDR()">☆ Mark LDR (F)</button>
-        <button class="btn btn-primary btn-sm" onclick="nextQ()">Next (N) →</button>
-      </div>
-    </div>
-  </section>
+document.getElementById('toggleSetupBtn').addEventListener('click', () => {
+  const card = document.getElementById('setupCard');
+  card.style.display = card.style.display === 'none' ? 'block' : 'none';
+});
 
-  <section id="sec-test" class="section">
-    <div class="card">
-      <h2 style="font-size:18px; font-weight:800;">Quick Mock Test (+2 / −0.50)</h2>
-      <div id="mockQuestions" style="margin-top:12px;"></div>
-      <button class="btn btn-primary" style="margin-top:12px;" onclick="submitMock()">Submit Test</button>
-      <p id="mockResult" style="font-weight:700; margin-top:10px;"></p>
-    </div>
-  </section>
+document.getElementById('saveSbBtn').addEventListener('click', () => {
+  const u = document.getElementById('uIn').value.trim();
+  const k = document.getElementById('kIn').value.trim();
+  if (!u || !k) return alert('Project URL மற்றும் Anon Key இரண்டையும் உள்ளிடவும்.');
+  localStorage.setItem('sb_url', u);
+  localStorage.setItem('sb_key', k);
+  location.reload();
+});
 
-  <section id="sec-revision" class="section">
-    <div class="card">
-      <h2 style="font-size:18px; font-weight:800;">Last Day Revision (LDR)</h2>
-      <div id="ldrContainer" style="margin-top:12px;"></div>
-    </div>
-Use code with caution.
-Edit Name & Target
+document.getElementById('authBtn').addEventListener('click', async () => {
+  if (!sb) {
+    document.getElementById('setupCard').style.display = 'block';
+    return alert('முதலில் மேலே உள்ள நீல நிற பாக்ஸில் Supabase URL & Key கொடுத்து Connect & Save அழுத்தவும்.');
+  }
+  if (user) {
+    await sb.auth.signOut();
+    location.reload();
+  } else {
+    await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0] } });
+  }
+});
 
+document.getElementById('leaveBtn').addEventListener('click', leaveSeat);
 
+async function init() {
+  const u = localStorage.getItem('sb_url'), k = localStorage.getItem('sb_key');
+  if (u && k && window.supabase) {
+    document.getElementById('uIn').value = u;
+    document.getElementById('kIn').value = k;
+    document.getElementById('setupCard').style.display = 'none';
+    sb = window.supabase.createClient(u, k);
+    const { data: { session } } = await sb.auth.getSession();
+    user = session?.user || null;
+    if (user) document.getElementById('authBtn').textContent = 'Sign out (' + (user.user_metadata?.full_name || 'User') + ')';
+    sb.auth.onAuthStateChange((_e, s) => {
+      user = s?.user || null;
+      document.getElementById('authBtn').textContent = user ? 'Sign out' : 'Sign in with Google';
+    });
+    loadLive();
+    sb.channel('hall').on('postgres_changes', { event: '*', schema: 'public', table: 'seat_sessions' }, loadLive).subscribe();
+  }
+  render();
+}
 
-Cancel
-Save
+async function loadLive() {
+  const { data: sData } = await sb.from('seat_sessions').select('*, profiles(name)').eq('room_id', ROOM).order('seat_number');
+  if (sData) {
+    seats = sData.map(r => ({ seat_number: r.seat_number, status: r.status, user_id: r.user_id, name: r.profiles?.name || 'Aspirant', subject_tag: r.subject_tag }));
+    const mine = user ? seats.find(x => x.user_id === user.id && x.status === 'occupied') : null;
+    mySeat = mine ? mine.seat_number : null;
+    render();
+  }
+  const { data: lData } = await sb.from('study_leaderboard').select('*').limit(10);
+  if (lData) {
+    document.getElementById('lbBody').innerHTML = lData.map((r, i) => `<tr><td>#${i+1}</td><td>${r.name}</td><td>${Math.floor(r.today_seconds/60)}m</td><td>${Math.floor(r.total_seconds/60)}m</td></tr>`).join('');
+  }
+}
 
+async function sit(no) {
+  if (!sb) { document.getElementById('setupCard').style.display = 'block'; return alert('முதலில் Supabase Connect செய்யவும்.'); }
+  if (!user) return alert('முதலில் "Sign in with Google" கிளிக் செய்யவும்.');
+  const tag = `${document.getElementById('examSel').value} · ${document.getElementById('subSel').value}`;
+  const { data: ok } = await sb.rpc('claim_seat', { p_room_id: ROOM, p_seat_number: no, p_subject_tag: tag });
+  if (!ok) return alert('Seat already taken!');
+  mySeat = no; sec = 0; clearInterval(tId);
+  document.getElementById('leaveBtn').style.display = 'inline-block';
+  tId = setInterval(() => { sec++; document.getElementById('timer').textContent = new Date(sec*1000).toISOString().substr(11,8); }, 1000);
+  loadLive();
+}
 
-Connect Supabase
+async function leaveSeat() {
+  if (!sb || !user || mySeat === null) return;
+  clearInterval(tId); document.getElementById('leaveBtn').style.display = 'none';
+  if (sec >= 10) await sb.from('study_logs').insert({ user_id: user.id, exam: document.getElementById('examSel').value, subject_tag: document.getElementById('subSel').value, seconds: sec });
+  await sb.rpc('release_seat', { p_room_id: ROOM, p_seat_number: mySeat });
+  mySeat = null; loadLive();
+}
 
-
-
-Cancel
-Connect & Reload
-
-
-const ROOM_ID = 'ssc-rrb-hall-1';
-let sb = null, currentUser = null;
-const state = {
-name: localStorage.getItem('prep_name') || 'Aspirant',
-target: localStorage.getItem('prep_target') || 'SSC CGL 2026',
-mySeat: null, seconds: 0, timerId: null,
-seats: Array.from({ length: 20 }, (_, i) => ({ seat_number: i + 1, status: 'available', user_name: null, subject_tag: null, user_id: null })),
-notes: [{ content: "Revise squares up to 40 daily!", author: "Ananya · SSC CGL" }],
-leaders: [{ name: "Ananya_CGL26", exam: "SSC", today: 14400, total: 86400 }],
-pyqs: [
-{ id: 1, subject: "Quant", source: "CGL PYQ", q: "If x + 1/x = 5, find x² + 1/x²?", opts: ["23", "25", "27", "21"], ans: 0, sol: "25 - 2 = 23." },
-{ id: 2, subject: "Reasoning", source: "RRB NTPC", q: "Next: 7, 14, 28, 56, ?", opts: ["84", "98", "112", "120"], ans: 2, sol: "56 × 2 = 112." },
-{ id: 3, subject: "English", source: "CHSL PYQ", q: "Meaning of 'Bite the bullet':", opts: ["Eat fast", "Face hardship bravely", "Argue", "Waste money"], ans: 1, sol: "Endure pain bravely." },
-{ id: 4, subject: "GA", source: "CPO PYQ", q: "Article abolishing untouchability?", opts: ["Art. 15", "Art. 16", "Art. 17", "Art. 18"], ans: 2, sol: "Article 17." }
-],
-qIdx: 0, answers: {}, ldr: new Set([1])
-};
-async function initSupabase() {
-const u = localStorage.getItem('sb_url'), k = localStorage.getItem('sb_key');
-if (u && k && window.supabase) {
-sb = window.supabase.createClient(u, k);
-const { data: { session } } = await sb.auth.getSession();
-currentUser = session?.user || null;
-if (currentUser) document.getElementById('authBtn').textContent = 'Sign out';
-sb.auth.onAuthStateChange((_e, s) => { currentUser = s?.user || null; document.getElementById('authBtn').textContent = currentUser ? 'Sign out' : 'Sign in with Google'; });
-syncSupabase();
-sb.channel('live').on('postgres_changes', { event: '*', schema: 'public', table: 'seat_sessions' }, syncSupabase).subscribe();
+function render() {
+  document.getElementById('seatsGrid').innerHTML = seats.map(s => {
+    const isMine = user && s.user_id === user.id && s.status === 'occupied';
+    const isTaken = s.status === 'occupied' && !isMine;
+    return `<button class="seat ${isMine?'mine':isTaken?'taken':''}" ${isTaken?'disabled':''} onclick="${isMine?'leaveSeat()':`sit(${s.seat_number})`}">
+      <strong>Desk #${s.seat_number}</strong> <span style="font-size:11px;">(${isMine?'YOU':isTaken?'TAKEN':'OPEN'})</span>
+      <div style="font-size:12px; margin-top:4px;">${s.status==='occupied'?s.name:'Click to sit'}</div>
+      <div style="font-size:11px; color:#64748b;">${s.subject_tag||''}</div>
+    </button>`;
+  }).join('');
 }
-}
-async function syncSupabase() {
-if (!sb) return;
-const { data } = await sb.from('seat_sessions').select('*, profiles(name)').eq('room_id', ROOM_ID).order('seat_number');
-if (data) {
-state.seats = data.map(r => ({ seat_number: r.seat_number, status: r.status, user_id: r.user_id, user_name: r.profiles?.name || 'Aspirant', subject_tag: r.subject_tag }));
-renderSeats();
-}
-}
-async function handleAuthClick() {
-if (!sb) return openModal('supabaseModal');
-if (currentUser) await sb.auth.signOut();
-else await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0] } });
-}
-function saveSupabaseConfig() {
-localStorage.setItem('sb_url', document.getElementById('sbUrlInput').value.trim());
-localStorage.setItem('sb_key', document.getElementById('sbKeyInput').value.trim());
-location.reload();
-}
-async function claimSeat(no) {
-const tag = ${document.getElementById('libExam').value} · ${document.getElementById('libSubject').value};
-if (sb) {
-if (!currentUser) return alert('Sign in with Google first.');
-const { data: ok } = await sb.rpc('claim_seat', { p_room_id: ROOM_ID, p_seat_number: no, p_subject_tag: tag });
-if (!ok) return alert('Seat taken.');
-state.mySeat = no; startTimer(); syncSupabase();
-} else {
-state.seats.forEach(s => { if (s.user_id === 'me') { s.status = 'available'; s.user_id = null; s.user_name = null; s.subject_tag = null; } });
-const t = state.seats.find(s => s.seat_number === no);
-t.status = 'occupied'; t.user_id = 'me'; t.user_name = state.name; t.subject_tag = tag;
-state.mySeat = no; startTimer(); renderSeats();
-}
-}
-async function leaveSeat(save) {
-if (state.mySeat === null) return;
-clearInterval(state.timerId);
-document.getElementById('finishSeatBtn').style.display = 'none';
-if (sb && currentUser) {
-if (save && state.seconds >= 10) await sb.from('study_logs').insert({ user_id: currentUser.id, exam: document.getElementById('libExam').value, subject_tag: document.getElementById('libSubject').value, seconds: state.seconds });
-await sb.rpc('release_seat', { p_room_id: ROOM_ID, p_seat_number: state.mySeat });
-state.mySeat = null; syncSupabase();
-} else {
-const s = state.seats.find(x => x.seat_number === state.mySeat);
-if (s) { s.status = 'available'; s.user_id = null; s.user_name = null; s.subject_tag = null; }
-if (save && state.seconds > 0) { state.leaders.unshift({ name: state.name, exam: document.getElementById('libExam').value, today: state.seconds, total: state.seconds }); renderLeaderboard(); }
-state.mySeat = null; renderSeats();
-}
-}
-function startTimer() {
-clearInterval(state.timerId); state.seconds = 0;
-document.getElementById('finishSeatBtn').style.display = 'inline-block';
-state.timerId = setInterval(() => {
-state.seconds++;
-document.getElementById('seatTimerText').textContent = new Date(state.seconds * 1000).toISOString().substring(11, 19);
-}, 1000);
-}
-function renderSeats() {
-const myId = currentUser ? currentUser.id : 'me';
-document.getElementById('seatsGrid').innerHTML = state.seats.map(s => {
-const mine = s.status === 'occupied' && s.user_id === myId;
-const taken = s.status === 'occupied' && !mine;
-return <button class="seat-card ${mine ? 'mine' : taken ? 'taken' : ''}" ${taken ? 'disabled' : ''} onclick="${mine ? 'leaveSeat(true)' : claimSeat(${s.seat_number})}"> <div class="row-between"><strong>Desk #${s.seat_number}</strong><span class="tag ${mine ? 'tag-mine' : taken ? 'tag-taken' : 'tag-open'}">${mine ? 'YOU' : taken ? 'TAKEN' : 'OPEN'}</span></div> <div style="font-size:12px; font-weight:600; margin-top:4px;">${s.status === 'occupied' ? s.user_name : 'Click to sit'}</div> <div class="muted" style="font-size:11px;">${s.subject_tag || 'Available'}</div> </button>;
-}).join('');
-}
-function addNote() {
-const inp = document.getElementById('noteInput');
-if (!inp.value.trim()) return;
-state.notes.unshift({ content: inp.value.trim(), author: state.name });
-inp.value = ''; renderNotes();
-}
-function renderNotes() {
-document.getElementById('notesContainer').innerHTML = state.notes.map(n => <div class="note-box">"${n.content}"<div style="font-weight:700; font-size:11px; margin-top:6px;">— ${n.author}</div></div>).join('');
-}
-function renderLeaderboard() {
-document.getElementById('leaderboardBody').innerHTML = state.leaders.map((l, i) => <tr><td>#${i+1}</td><td><strong>${l.name}</strong></td><td>${l.exam}</td><td>${Math.floor(l.today/60)}m ${l.today%60}s</td><td>${Math.floor(l.total/60)}m</td></tr>).join('');
-}
-function renderQ() {
-const q = state.pyqs[state.qIdx], pick = state.answers[q.id];
-document.getElementById('qBadge').textContent = ${q.subject} · ${q.source};
-document.getElementById('qPrompt').textContent = Q${state.qIdx+1}. ${q.q};
-document.getElementById('qOptions').innerHTML = q.opts.map((o, i) => <button class="opt-btn ${pick!==undefined ? (i===q.ans?'correct':i===pick?'wrong':'') : ''}" onclick="pickOpt(${i})"><strong>${['A','B','C','D'][i]}.</strong> ${o}</button>).join('');
-document.getElementById('qSolution').textContent = Solution: ${q.sol};
-document.getElementById('qSolution').style.display = pick !== undefined ? 'block' : 'none';
-}
-function pickOpt(i) { const q = state.pyqs[state.qIdx]; state.answers[q.id] = i; if (i !== q.ans) state.ldr.add(q.id); renderQ(); renderLDR(); }
-function toggleLDR() { const id = state.pyqs[state.qIdx].id; state.ldr.has(id) ? state.ldr.delete(id) : state.ldr.add(id); renderLDR(); }
-function nextQ() { state.qIdx = (state.qIdx + 1) % state.pyqs.length; renderQ(); }
-function renderMock() {
-document.getElementById('mockQuestions').innerHTML = state.pyqs.map((q, i) => <div style="margin-bottom:10px;"><strong>Q${i+1}. ${q.q}</strong>${q.opts.map((o, oi) =>  ${o}).join('')}</div>).join('');
-}
-function submitMock() {
-let sc = 0;
-state.pyqs.forEach(q => { const s = document.querySelector(input[name="mq_${q.id}"]:checked); if (s) { if (+s.value === q.ans) sc += 2; else { sc -= 0.5; state.ldr.add(q.id); } } });
-renderLDR(); document.getElementById('mockResult').textContent = Score: ${sc} / ${state.pyqs.length * 2};
-}
-function renderLDR() {
-document.getElementById('ldrContainer').innerHTML = state.pyqs.filter(q => state.ldr.has(q.id)).map(q => <div style="padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px;"><strong>${q.q}</strong><div style="color:var(--success); font-size:13px;">Answer: ${q.opts[q.ans]}</div></div>).join('');
-}
-function switchTab(t) {
-document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + t));
-}
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function saveProfile() {
-state.name = document.getElementById('editName').value.trim() || 'Aspirant';
-state.target = document.getElementById('editTarget').value.trim() || 'SSC CGL 2026';
-localStorage.setItem('prep_name', state.name); localStorage.setItem('prep_target', state.target);
-document.getElementById('headerName').textContent = ${state.name} (${state.target}) ✏️;
-document.getElementById('welcomeTitle').textContent = Welcome back, ${state.name};
-closeModal('profileModal');
-}
-renderSeats(); renderNotes(); renderLeaderboard(); renderQ(); renderMock(); renderLDR(); initSupabase();
+init();
+</script>
+</body>
+</html>
